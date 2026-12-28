@@ -1,0 +1,106 @@
+{
+  "students": 395,
+  "at_risk": 130,
+  "final_grade_zero": 38,
+  "final_grade_zero_with_no_absences": 38,
+  "models_5_fold": {
+    "baseline (always pass)": {
+      "accuracy": 0.671,
+      "recall": 0.0,
+      "precision": 0.0,
+      "roc_auc": 0.5,
+      "confusion": {
+        "tn": 265,
+        "fp": 0,
+        "fn": 130,
+        "tp": 0
+      }
+    },
+    "habits only": {
+      "accuracy": 0.681,
+      "recall": 0.508,
+      "precision": 0.516,
+      "roc_auc": 0.682,
+      "confusion": {
+        "tn": 203,
+        "fp": 62,
+        "fn": 64,
+        "tp": 66
+      }
+    },
+    "habits + first period grade": {
+      "accuracy": 0.823,
+      "recall": 0.846,
+      "precision": 0.688,
+      "roc_auc": 0.921,
+      "confusion": {
+        "tn": 215,
+        "fp": 50,
+        "fn": 20,
+        "tp": 110
+      }
+    },
+    "habits + both period grades": {
+      "accuracy": 0.891,
+      "recall": 0.923,
+      "precision": 0.784,
+      "roc_auc": 0.972,
+      "confusion": {
+        "tn": 232,
+        "fp": 33,
+        "fn": 10,
+        "tp": 120
+      }
+    }
+  },
+  "check_without_zero_finals": {
+    "baseline (always pass)": {
+      "accuracy": 0.742,
+      "recall": 0.0,
+      "precision": 0.0,
+      "roc_auc": 0.5,
+      "confusion": {
+        "tn": 265,
+        "fp": 0,
+        "fn": 92,
+        "tp": 0
+      }
+    },
+    "habits only": {
+      "accuracy": 0.692,
+      "recall": 0.554,
+      "precision": 0.425,
+      "roc_auc": 0.717,
+      "confusion": {
+        "tn": 196,
+        "fp": 69,
+        "fn": 41,
+        "tp": 51
+      }
+    },
+    "habits + first period grade": {
+      "accuracy": 0.821,
+      "recall": 0.826,
+      "precision": 0.613,
+      "roc_auc": 0.924,
+      "confusion": {
+        "tn": 217,
+        "fp": 48,
+        "fn": 16,
+        "tp": 76
+      }
+    },
+    "habits + both period grades": {
+      "accuracy": 0.894,
+      "recall": 0.913,
+      "precision": 0.737,
+      "roc_auc": 0.968,
+      "confusion": {
+        "tn": 235,
+        "fp": 30,
+        "fn": 8,
+        "tp": 84
+      }
+    }
+  }
+}

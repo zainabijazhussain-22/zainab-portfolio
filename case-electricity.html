@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pakistan's electricity mix, 2000 to 2025 | Zainab Ijaz</title>
+  <meta name="description" content="Case study: a Python analysis of how electricity generation in Pakistan changed between 2000 and 2025.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Zainab Ijaz, home">
+        <img src="assets/img/monogram.svg" alt="" width="36" height="36">
+        <span>Zainab Ijaz</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#career">Career</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="index.html#projects" aria-current="true">Projects</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#journal">Journal</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="case-head">
+      <div class="wrap">
+        <p><a href="index.html#projects">All projects</a></p>
+        <h1>Pakistan's electricity mix, 2000 to 2025</h1>
+        <p class="lead">Solar went from almost nothing to 18.8% of generation, and fossil fuels fell below half.</p>
+        <dl class="facts">
+          <div><dt>Category</dt><dd>Data analysis</dd></div>
+          <div><dt>Status</dt><dd>Working version, practice project built with AI help</dd></div>
+          <div><dt>Tools</dt><dd>Python, pandas, Matplotlib</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap case">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#users">Users</a></li>
+          <li><a href="#scope">Objectives and scope</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#demo">Try it</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#evaluation">Testing</a></li>
+          <li><a href="#results">Results and limits</a></li>
+          <li><a href="#lessons">Lessons</a></li>
+          <li><a href="#source">Source files</a></li>
+        </ol>
+      </nav>
+      <div>
+        <section id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>This project uses public data to follow how Pakistan produces its electricity. A short Python script cleans the data, checks it, calculates each source's share and writes the results used on this page.</p>
+        </section>
+        <section id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem statement</h2>
+          <p>News stories quote single figures about power in Pakistan. It is hard to tell from one number whether the mix is really changing or whether one year was unusual.</p>
+        </section>
+        <section id="users" aria-labelledby="users-title">
+          <h2 id="users-title">Intended users</h2>
+          <p>Students, journalists and anyone who wants a quick, checkable view of the trend without opening a spreadsheet of 130 columns.</p>
+        </section>
+        <section id="scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Objectives and scope</h2>
+          <ul>
+            <li>Show generation by source for every year with complete data.</li>
+            <li>Measure how much of recent growth came from solar.</li>
+            <li>Describe what happened. Explaining why, or predicting what comes next, is outside the scope.</li>
+          </ul>
+        </section>
+        <section id="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">Technologies and methods</h2>
+          <p>Python with pandas for cleaning and calculation, Matplotlib for the chart, unittest for checks, and plain JavaScript for the year explorer.</p>
+        </section>
+        <section id="approach" aria-labelledby="approach-title">
+          <h2 id="approach-title">Implementation approach</h2>
+          <ol>
+            <li>Keep only the rows for Pakistan and the columns for each source.</li>
+            <li>Drop years where any source is missing.</li>
+            <li>Confirm that the sources add up to the reported total.</li>
+            <li>Convert each source to a percentage and compare years.</li>
+          </ol>
+<pre tabindex="0"><code>complete = raw.dropna(subset=SOURCES).set_index("year")
+pct = data[SOURCES].div(data[SOURCES].sum(axis=1), axis=0) * 100</code></pre>
+        </section>
+        <section id="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Year explorer</h2>
+          <div class="demo">
+            <div class="year"><span class="big" id="year-now">2025</span><span id="year-summary">195.0 TWh in total, 45.1% from coal, gas and oil</span></div>
+            <label for="year">Year</label>
+            <input type="range" id="year" min="2000" max="2025" value="2025">
+            <div id="bars"></div>
+            <p class="small">Terawatt-hours. Grey bars are fossil fuels, green bars are low-carbon sources and orange is solar.</p>
+            <button type="button" id="play">Play</button>
+            <noscript><p>The explorer needs JavaScript. The chart below shows the same data.</p></noscript>
+          </div>
+        </section>
+        <section id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence</h2>
+          <figure><img src="assets/img/electricity-mix.svg" width="800" height="500" alt="Area chart of electricity generation in Pakistan from 2000 to 2025, stacked by source. In 2025: hydro 39, gas 41, solar 37, coal 29, nuclear 24 and oil 18 TWh."><figcaption>Generation by source. The chart is drawn from the cleaned file in the project folder.</figcaption></figure>
+        </section>
+        <section id="challenges" aria-labelledby="challenges-title">
+          <h2 id="challenges-title">Challenges and solutions</h2>
+          <p><strong>Missing early years.</strong> The file starts in 1985, but the coal, gas and oil columns are empty until 2000. Filling the gaps would have invented data, so the 15 incomplete years were removed and the title says 2000.</p>
+          <p><strong>Gaps that look like zeros.</strong> A chart can draw a missing value as zero. The script removes incomplete rows first, and a test fails if any gap gets through.</p>
+        </section>
+        <section id="evaluation" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">Testing</h2>
+          <p>Four automated tests pass:</p>
+          <ul>
+            <li>No incomplete year remains, and the first year is 2000.</li>
+            <li>Years are unique with none skipped.</li>
+            <li>The sources match the reported total to within 0.05 TWh.</li>
+            <li>The shares for every year add up to 100%.</li>
+          </ul>
+        </section>
+        <section id="results" aria-labelledby="results-title">
+          <h2 id="results-title">Results and known limitations</h2>
+          <ul>
+            <li>Solar's share was 0.3% in 2015, 2.8% in 2020 and 18.8% in 2025.</li>
+            <li>Solar supplied 66.5% of the growth in generation between 2020 and 2025.</li>
+            <li>Coal, gas and oil together fell from 64.5% in 2020 to 45.1% in 2025.</li>
+            <li>Emissions per unit fell from 486 grams of CO₂ equivalent per kWh in 2017 to 347 in 2025.</li>
+          </ul>
+          <p><strong>Limits.</strong> The newest year may be revised by the publisher. The data is yearly, so it cannot show seasons or load shedding. It describes generation, not price or access.</p>
+        </section>
+        <section id="lessons" aria-labelledby="lessons-title">
+          <h2 id="lessons-title">Lessons and next steps</h2>
+          <p>Checking that the parts add up to the total is quick, and it makes every later number easier to trust. The next step is to compare Pakistan with its neighbours using shares rather than totals.</p>
+        </section>
+        <section id="source" aria-labelledby="source-title">
+          <h2 id="source-title">Source files and data</h2>
+          <ul>
+            <li><a href="projects/pakistan-electricity/analyse.py" download>analyse.py</a>, the analysis</li>
+            <li><a href="projects/pakistan-electricity/test_analyse.py" download>test_analyse.py</a>, the tests</li>
+            <li><a href="projects/pakistan-electricity/output/summary.json" download>summary.json</a>, the calculated results</li>
+            <li><a href="projects/pakistan-electricity/data/pakistan-electricity.csv" download>pakistan-electricity.csv</a>, the data used</li>
+          </ul>
+          <p class="small">Data: <a href="https://github.com/owid/energy-data" target="_blank" rel="noopener noreferrer">Our World in Data energy dataset</a> (opens in a new tab), compiled from Ember and the Energy Institute, licensed CC BY 4.0. Downloaded 27 December 2026 and reduced to Pakistan.</p>
+        </section>
+        <nav class="case-nav" aria-label="Other case studies">
+          <a class="button ghost" href="case-tic-tac-toe.html">Tic-tac-toe AI</a>
+          <a class="button ghost" href="case-grade-risk.html">Grade risk</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap two">
+      <div>
+        <p>© 2026 Zainab Ijaz. Built with HTML, CSS and JavaScript.</p>
+        <p class="small">This website and its three practice projects were built with help from Claude, an AI assistant. Data sources and licences are listed with each project.</p>
+      </div>
+      <ul aria-label="Footer links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="assets/Zainab-Ijaz-Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://www.linkedin.com/in/zainab-ijaz-a70840414" target="_blank" rel="noopener noreferrer">LinkedIn (opens in a new tab)</a></li>
+        <li><a href="https://github.com/zainabijazhussain-22" target="_blank" rel="noopener noreferrer">GitHub (opens in a new tab)</a></li>
+        <li><a href="mailto:itx.zainabqureshii@gmail.com">itx.zainabqureshii@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+  <button class="to-top" type="button" hidden>Back to top</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/demos.js"></script>
+</body>
+</html>

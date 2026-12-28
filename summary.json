@@ -1,0 +1,29 @@
+{
+  "rows_in_file": 41,
+  "rows_dropped_incomplete": 15,
+  "first_year": 2000,
+  "last_year": 2025,
+  "largest_mix_gap_twh": 0.0,
+  "generation_twh": {
+    "2000": 66.49,
+    "2025": 195.03
+  },
+  "solar_share_pct": {
+    "2015": 0.3,
+    "2020": 2.8,
+    "2025": 18.8
+  },
+  "fossil_share_pct": {
+    "2000": 73.6,
+    "2010": 62.6,
+    "2020": 64.5,
+    "2025": 45.1
+  },
+  "oil_peak_year": 2013,
+  "solar_part_of_5yr_growth_pct": 66.5,
+  "carbon_intensity": {
+    "2000": 499.93,
+    "2017": 486.12,
+    "2025": 346.56
+  }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driver drowsiness detection | Zainab Ijaz</title>
+  <meta name="description" content="Case study: a Python and OpenCV program that watches a driver through a webcam and sounds an alarm when the eyes stay closed.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Zainab Ijaz, home">
+        <img src="assets/img/monogram.svg" alt="" width="36" height="36">
+        <span>Zainab Ijaz</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#career">Career</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="index.html#projects" aria-current="true">Projects</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#journal">Journal</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="case-head">
+      <div class="wrap">
+        <p><a href="index.html#projects">All projects</a></p>
+        <h1>Driver drowsiness detection</h1>
+        <p class="lead">A webcam program that notices when a driver's eyes stay closed and sounds an alarm.</p>
+        <dl class="facts">
+          <div><dt>Category</dt><dd>Computer vision</dd></div>
+          <div><dt>Status</dt><dd>Working version, my own project, June 2026</dd></div>
+          <div><dt>Tools</dt><dd>Python, OpenCV, NumPy, Pygame</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap case">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#users">Users</a></li>
+          <li><a href="#scope">Objectives and scope</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#demo">Try it</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#evaluation">Testing</a></li>
+          <li><a href="#results">Results and limits</a></li>
+          <li><a href="#lessons">Lessons</a></li>
+          <li><a href="#source">Source files</a></li>
+        </ol>
+      </nav>
+      <div>
+        <section id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>The program reads the webcam frame by frame, finds the face, looks for open eyes in its upper half, and counts frames where no eye is found. After eight in a row it plays an alarm and turns the screen red.</p>
+        </section>
+        <section id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem statement</h2>
+          <p>A tired driver may not notice their own eyes closing. A warning has to arrive quickly, without special hardware, and it has to stop as soon as the eyes open again.</p>
+        </section>
+        <section id="users" aria-labelledby="users-title">
+          <h2 id="users-title">Intended users</h2>
+          <p>Drivers with a camera facing them, and students who want to see how a classic computer vision pipeline works. It is a learning project and not a safety device.</p>
+        </section>
+        <section id="scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Objectives and scope</h2>
+          <ul>
+            <li>Detect a face and eyes from a normal webcam.</li>
+            <li>Show a clear status: alert, closing or drowsy.</li>
+            <li>Start and stop the alarm automatically.</li>
+            <li>Compare edge detection filters on the same live image.</li>
+          </ul>
+          <p>Yawning, head position and use at night with an infrared camera are outside the scope.</p>
+        </section>
+        <section id="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">Technologies and methods</h2>
+          <p>Python with OpenCV for images and detection, NumPy for the filter kernels, and Pygame for the alarm sound. Faces and eyes are found with the ready-made Haar cascade files that come with OpenCV.</p>
+        </section>
+        <section id="approach" aria-labelledby="approach-title">
+          <h2 id="approach-title">Implementation approach</h2>
+          <ol>
+            <li>Convert the frame to grey, even out the lighting and blur it slightly.</li>
+            <li>Find the face, then search only its top half for eyes. This avoids mistaking the mouth or nose for an eye.</li>
+            <li>If an eye is found, reset the counter and stop the alarm.</li>
+            <li>If not, add one. At eight, start the alarm.</li>
+          </ol>
+<pre tabindex="0"><code>if eyes_found:
+    closed_count = 0
+    if alarm_on:
+        alarm.stop()
+        alarm_on = False
+else:
+    closed_count += 1</code></pre>
+        </section>
+        <section id="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Threshold simulator</h2>
+          <div class="demo">
+            <p>This uses the same counting rule as the program, at 30 frames per second. It does not use your camera.</p>
+            <p class="big" id="eye-state" role="status">Alert, eyes open</p>
+            <div class="frames" id="frames" aria-hidden="true"></div>
+            <div class="actions" style="margin:0 0 20px"><button type="button" id="eyes">Close eyes</button><button type="button" class="ghost" id="blink">Blink once</button></div>
+            <label for="limit">Frames before the alarm: <output id="limit-value" for="limit">8 frames</output></label>
+            <input type="range" id="limit" min="4" max="60" value="8">
+            <p class="small" id="blink-result" role="status">Press "Blink once" to see whether a normal blink would trigger the alarm.</p>
+            <noscript><p>The simulator needs JavaScript.</p></noscript>
+          </div>
+        </section>
+        <section id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence</h2>
+          <figure><img src="assets/img/drowsiness-alarm.png" width="800" height="600" alt="Program window with a red overlay. The text reads: Drowsy, wake up. Closed frames 9 out of 8. Faces detected 0."><figcaption>Real output of <code>main.py</code> during a test with blank frames instead of a webcam, so no person is shown.</figcaption></figure>
+          <figure><img src="assets/img/drowsiness.svg" width="800" height="500" alt="Diagram: finding an eye resets the counter. Eight frames in a row without an eye start the alarm."><figcaption>How the counter decides.</figcaption></figure>
+          <p>A second program, <code>compare.py</code>, shows the original image, Gaussian blur, Sobel, Prewitt and Canny side by side. Canny is the filter used on the eye area in the main program.</p>
+        </section>
+        <section id="challenges" aria-labelledby="challenges-title">
+          <h2 id="challenges-title">Challenges and solutions</h2>
+          <p><strong>Changing light.</strong> A dark or bright frame hides the eyes. Histogram equalisation spreads the brightness before detection.</p>
+          <p><strong>Wrong eye detections.</strong> The code searches only the upper half of the face and asks for eight neighbouring matches, which is stricter than the five used for faces.</p>
+          <p><strong>Prewitt is not built in.</strong> OpenCV has no Prewitt function, so <code>compare.py</code> defines the two kernels by hand and applies them with <code>filter2D</code>.</p>
+        </section>
+        <section id="evaluation" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">Testing</h2>
+          <p>The program was run with a prepared sequence in place of the webcam: a test photo, then blank frames, then the photo again.</p>
+          <ul>
+            <li>With the photo, the status was "Alert" in every frame that was checked.</li>
+            <li>The alarm started on exactly the eighth frame without an eye.</li>
+            <li>The alarm stopped on the first frame where eyes were found again.</li>
+          </ul>
+          <p>This checks the counting and alarm rules. It does not measure accuracy, because no labelled video of real drivers was used.</p>
+        </section>
+        <section id="results" aria-labelledby="results-title">
+          <h2 id="results-title">Results and known limitations</h2>
+          <p>The full loop works: detect, count, warn and recover.</p>
+          <p><strong>Limits.</strong></p>
+          <ul>
+            <li>Eight frames is about 0.27 seconds at 30 frames per second, so a slow blink can set off the alarm.</li>
+            <li>If no face is visible, the counter still rises. Looking away is treated like sleeping.</li>
+            <li>In the test photo, the detector reported two faces where there is one.</li>
+            <li>It needs OpenCV 4. The cascade detector is missing from the OpenCV 5 package that was tried.</li>
+            <li>Sunglasses, side views and dark cabins are untested.</li>
+          </ul>
+        </section>
+        <section id="lessons" aria-labelledby="lessons-title">
+          <h2 id="lessons-title">Lessons and next steps</h2>
+          <p>Detection is only half of the work. The rule that turns detections into a decision matters just as much. The next steps are to measure time in seconds, separate "no face" from "eyes closed", and record labelled clips to count false alarms and misses.</p>
+        </section>
+        <section id="source" aria-labelledby="source-title">
+          <h2 id="source-title">Source files</h2>
+          <ul>
+            <li><a href="https://github.com/zainabijazhussain-22/Drowsiness" target="_blank" rel="noopener noreferrer">Drowsiness repository on GitHub</a> (opens in a new tab)</li>
+            <li><a href="projects/drowsiness-detection/main.py" download>main.py</a>, the detector</li>
+            <li><a href="projects/drowsiness-detection/compare.py" download>compare.py</a>, the filter comparison</li>
+            <li><a href="projects/drowsiness-detection/webcam_test.py" download>webcam_test.py</a>, the first webcam test</li>
+          </ul>
+          <p class="small">The face and eye cascade files come from the <a href="https://github.com/opencv/opencv" target="_blank" rel="noopener noreferrer">OpenCV project</a> (opens in a new tab). Their licence is printed at the top of each file.</p>
+        </section>
+        <nav class="case-nav" aria-label="Other case studies">
+          <a class="button ghost" href="case-csv-checker.html">CSV checker</a>
+          <a class="button ghost" href="case-tic-tac-toe.html">Tic-tac-toe AI</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap two">
+      <div>
+        <p>© 2026 Zainab Ijaz. Built with HTML, CSS and JavaScript.</p>
+        <p class="small">This website and its three practice projects were built with help from Claude, an AI assistant. Data sources and licences are listed with each project.</p>
+      </div>
+      <ul aria-label="Footer links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="assets/Zainab-Ijaz-Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://www.linkedin.com/in/zainab-ijaz-a70840414" target="_blank" rel="noopener noreferrer">LinkedIn (opens in a new tab)</a></li>
+        <li><a href="https://github.com/zainabijazhussain-22" target="_blank" rel="noopener noreferrer">GitHub (opens in a new tab)</a></li>
+        <li><a href="mailto:itx.zainabqureshii@gmail.com">itx.zainabqureshii@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+  <button class="to-top" type="button" hidden>Back to top</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/demos.js"></script>
+</body>
+</html>
