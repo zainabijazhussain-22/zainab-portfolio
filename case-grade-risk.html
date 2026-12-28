@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Early warning for failing grades | Zainab Ijaz</title>
+  <meta name="description" content="Case study: a Python model that identifies students at risk of failing maths, with its evaluation and limits.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Zainab Ijaz, home">
+        <img src="monogram.svg" alt="" width="36" height="36">
+        <span>Zainab Ijaz</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#career">Career</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="index.html#projects" aria-current="true">Projects</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#journal">Journal</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="case-head">
+      <div class="wrap">
+        <p><a href="index.html#projects">All projects</a></p>
+        <h1>Early warning for failing grades</h1>
+        <p class="lead">With one early grade and four facts about habits, the model finds 110 of 130 at-risk students.</p>
+        <dl class="facts">
+          <div><dt>Category</dt><dd>Machine learning</dd></div>
+          <div><dt>Status</dt><dd>Working version</dd></div>
+          <div><dt>Tools</dt><dd>Python, pandas, scikit-learn</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap case">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#users">Users</a></li>
+          <li><a href="#scope">Objectives and scope</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#demo">Try it</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#evaluation">Testing</a></li>
+          <li><a href="#results">Results and limits</a></li>
+          <li><a href="#lessons">Lessons</a></li>
+          <li><a href="#source">Source files</a></li>
+        </ol>
+      </nav>
+      <div>
+        <section id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>This project trains a simple model on 395 secondary school students to flag those likely to fail maths, early enough for a teacher to help.</p>
+        </section>
+        <section id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem statement</h2>
+          <p>A final exam result arrives too late to change anything. The question is how much can be known after the first grading period, and how many wrong alarms that costs.</p>
+        </section>
+        <section id="users" aria-labelledby="users-title">
+          <h2 id="users-title">Intended users</h2>
+          <p>A teacher or mentor deciding who to speak to first. The score is meant to start a conversation, never to grade, rank or punish a student.</p>
+        </section>
+        <section id="scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Objectives and scope</h2>
+          <ul>
+            <li>Predict whether the final grade will be below 10 out of 20.</li>
+            <li>Compare what is possible before any grade, after one grade and after two.</li>
+            <li>Use only four habit features plus period grades. Family background and gender are left out on purpose.</li>
+          </ul>
+        </section>
+        <section id="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">Technologies and methods</h2>
+          <p>Python, pandas and scikit-learn. The model is logistic regression with five-fold cross-validation, which means every student is scored by a model that never saw them in training.</p>
+        </section>
+        <section id="approach" aria-labelledby="approach-title">
+          <h2 id="approach-title">Implementation approach</h2>
+          <ol>
+            <li>Mark a student as at risk when the final grade is below 10.</li>
+            <li>Measure a baseline that always guesses "pass".</li>
+            <li>Train three models with more information each time.</li>
+            <li>Weight the classes, so that missing an at-risk student costs more than a false alarm.</li>
+          </ol>
+<pre tabindex="0"><code>def make_model():
+    return make_pipeline(StandardScaler(),
+                         LogisticRegression(class_weight="balanced"))</code></pre>
+        </section>
+        <section id="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Risk calculator</h2>
+          <form class="demo" id="risk-form">
+            <div class="sliders">
+                <div><label for="G1"><span>First period grade</span><output id="G1-value" for="G1">9</output></label><input type="range" id="G1" name="G1" min="0" max="20" value="9" aria-describedby="G1-hint"><p class="small" id="G1-hint">From 0 to 20</p></div>
+                <div><label for="absences"><span>Absences</span><output id="absences-value" for="absences">6</output></label><input type="range" id="absences" name="absences" min="0" max="75" value="6" aria-describedby="absences-hint"><p class="small" id="absences-hint">Number of school absences</p></div>
+                <div><label for="failures"><span>Past class failures</span><output id="failures-value" for="failures">1</output></label><input type="range" id="failures" name="failures" min="0" max="3" value="1" aria-describedby="failures-hint"><p class="small" id="failures-hint">0 to 3 or more</p></div>
+                <div><label for="studytime"><span>Weekly study time</span><output id="studytime-value" for="studytime">2</output></label><input type="range" id="studytime" name="studytime" min="1" max="4" value="2" aria-describedby="studytime-hint"><p class="small" id="studytime-hint">1 is under 2 hours, 4 is over 10 hours</p></div>
+                <div><label for="goout"><span>Going out with friends</span><output id="goout-value" for="goout">3</output></label><input type="range" id="goout" name="goout" min="1" max="5" value="3" aria-describedby="goout-hint"><p class="small" id="goout-hint">1 is very low, 5 is very high</p></div>
+            </div>
+            <p style="margin:20px 0 0">Risk score</p>
+            <p class="big" id="risk-score" style="margin:0">0 / 100</p>
+            <div class="meter"><i id="risk-bar"></i></div>
+            <p id="risk-text" role="status"></p>
+            <p class="small">This is a score, not a probability, because the training gives extra weight to at-risk students. Study time raises the score slightly here. That does not mean studying is harmful: <a href="index.html#journal">the learning journal explains why</a>. Do not use this for real decisions about a student.</p>
+            <noscript><p>The calculator needs JavaScript. The results below do not.</p></noscript>
+          </form>
+        </section>
+        <section id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence</h2>
+          <figure><img src="risk-models.svg" width="800" height="500" alt="At-risk students found out of 130. Always guess pass: 0. Habits only: 66. Habits and first grade: 110. Habits and both grades: 120."><figcaption>At-risk students found by each model, out of 130.</figcaption></figure>
+          <table class="stack">
+            <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">At-risk found</th><th scope="col">False alarms</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Always guess pass</th><td data-label="Accuracy">67.1%</td><td data-label="At-risk found">0 of 130</td><td data-label="False alarms">0</td></tr>
+              <tr><th scope="row">Habits only</th><td data-label="Accuracy">68.1%</td><td data-label="At-risk found">66 of 130</td><td data-label="False alarms">62</td></tr>
+              <tr><th scope="row">Habits and first grade</th><td data-label="Accuracy">82.3%</td><td data-label="At-risk found">110 of 130</td><td data-label="False alarms">50</td></tr>
+              <tr><th scope="row">Habits and both grades</th><td data-label="Accuracy">89.1%</td><td data-label="At-risk found">120 of 130</td><td data-label="False alarms">33</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="challenges" aria-labelledby="challenges-title">
+          <h2 id="challenges-title">Challenges and solutions</h2>
+          <p><strong>Suspicious zeros.</strong> 38 students have a final grade of zero, a first period grade above zero, and zero recorded absences. Their attendance was probably not recorded. All models were run again without them. For the model with one grade, recall moved from 0.85 to 0.83, so the conclusion holds.</p>
+          <p><strong>Accuracy that hides failure.</strong> Always guessing "pass" is right 67.1% of the time and helps nobody. The comparison therefore uses at-risk students found and false alarms.</p>
+        </section>
+        <section id="evaluation" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">Testing and evaluation</h2>
+          <p>Four automated tests pass. They confirm that the target follows the pass mark, the final grade is never used as an input, every student is scored exactly once, and each model finds more at-risk students than the baseline.</p>
+        </section>
+        <section id="results" aria-labelledby="results-title">
+          <h2 id="results-title">Results and known limitations</h2>
+          <p>Habits alone are weak evidence: they find about half of the at-risk students and raise almost as many false alarms. One early grade changes that, and the second grade adds a smaller improvement but arrives later.</p>
+          <p><strong>Limits.</strong> The data covers two schools in Portugal and one subject, so it says nothing certain about students in Pakistan. With 395 students, small differences between models may be chance. About three in ten flags are false alarms with one grade.</p>
+        </section>
+        <section id="lessons" aria-labelledby="lessons-title">
+          <h2 id="lessons-title">Lessons and next steps</h2>
+          <p>The simple baseline was the most useful step, because it showed what "good" had to beat. The next steps are to repeat the cross-validation with several random splits and to test the model on the Portuguese-language course data from the same source.</p>
+        </section>
+        <section id="source" aria-labelledby="source-title">
+          <h2 id="source-title">Source files and data</h2>
+          <ul>
+            <li><a href="train.py" download>train.py</a>, training and evaluation</li>
+            <li><a href="test_train.py" download>test_train.py</a>, the tests</li>
+            <li><a href="results.json" download>results.json</a>, every score on this page</li>
+            <li><a href="student-mat.csv" download>student-mat.csv</a>, the data</li>
+          </ul>
+          <p class="small">Data: Cortez, P. (2008). Student Performance. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5TG7T" target="_blank" rel="noopener noreferrer">doi.org/10.24432/C5TG7T</a> (opens in a new tab), licensed CC BY 4.0. The records are anonymous.</p>
+        </section>
+        <nav class="case-nav" aria-label="Other case studies">
+          <a class="button ghost" href="case-electricity.html">Electricity mix</a>
+          <a class="button ghost" href="case-csv-checker.html">CSV checker</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap two">
+      <div>
+        <p>© 2026 Zainab Ijaz. Built with HTML, CSS and JavaScript.</p>
+        <p class="small"><a href="index.html#credits">Credits</a></p>
+      </div>
+      <ul aria-label="Footer links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="Zainab-Ijaz-Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://www.linkedin.com/in/zainab-ijaz-a70840414" target="_blank" rel="noopener noreferrer">LinkedIn (opens in a new tab)</a></li>
+        <li><a href="https://github.com/zainabijazhussain-22" target="_blank" rel="noopener noreferrer">GitHub (opens in a new tab)</a></li>
+        <li><a href="mailto:itx.zainabqureshii@gmail.com">itx.zainabqureshii@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+  <button class="to-top" type="button" hidden>Back to top</button>
+
+  <script src="main.js"></script>
+  <script src="data.js"></script>
+  <script src="demos.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV quality checker | Zainab Ijaz</title>
+  <meta name="description" content="Case study: a C++ command-line tool that finds data-quality problems in CSV files, with a version that runs in the browser.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Zainab Ijaz, home">
+        <img src="monogram.svg" alt="" width="36" height="36">
+        <span>Zainab Ijaz</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#career">Career</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="index.html#projects" aria-current="true">Projects</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#journal">Journal</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="case-head">
+      <div class="wrap">
+        <p><a href="index.html#projects">All projects</a></p>
+        <h1>CSV quality checker</h1>
+        <p class="lead">A small C++ tool that points to the exact row and column where a data file is broken.</p>
+        <dl class="facts">
+          <div><dt>Category</dt><dd>Data quality</dd></div>
+          <div><dt>Status</dt><dd>Working version</dd></div>
+          <div><dt>Tools</dt><dd>C++17, JavaScript</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap case">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#users">Users</a></li>
+          <li><a href="#scope">Objectives and scope</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#demo">Try it</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#evaluation">Testing</a></li>
+          <li><a href="#results">Results and limits</a></li>
+          <li><a href="#lessons">Lessons</a></li>
+          <li><a href="#source">Source files</a></li>
+        </ol>
+      </nav>
+      <div>
+        <section id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>csvcheck reads a CSV file and lists missing values, repeated rows, rows of the wrong length and words in number columns. It runs before analysis starts.</p>
+        </section>
+        <section id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem statement</h2>
+          <p>One bad row can change an average or crash a script, and it is easy to miss when scrolling through a file. The usual error message rarely says which row caused it.</p>
+        </section>
+        <section id="users" aria-labelledby="users-title">
+          <h2 id="users-title">Intended users</h2>
+          <p>Students and analysts who receive CSV files from forms, spreadsheets or other people.</p>
+        </section>
+        <section id="scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Objectives and scope</h2>
+          <ul>
+            <li>Report the row, the type of problem and the column.</li>
+            <li>Read quoted values correctly.</li>
+            <li>Never change the file. Fixing data is a human decision, so it is outside the scope.</li>
+          </ul>
+        </section>
+        <section id="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">Technologies and methods</h2>
+          <p>C++17 with the standard library only. The same rules are rewritten in JavaScript for the demo on this page.</p>
+        </section>
+        <section id="approach" aria-labelledby="approach-title">
+          <h2 id="approach-title">Implementation approach</h2>
+          <ol>
+            <li>Read the text one character at a time and track whether it is inside quotes.</li>
+            <li>Treat a column as numeric when at least 70% of its filled cells are numbers.</li>
+            <li>Remember each row in a map to find exact repeats.</li>
+            <li>Return exit code 0 for clean, 1 for problems and 2 for an unreadable file, so other scripts can use the result.</li>
+          </ol>
+<pre tabindex="0"><code>if (c == '"' &amp;&amp; i + 1 &lt; text.size() &amp;&amp; text[i + 1] == '"') { cell += '"'; ++i; }
+else if (c == '"') quoted = false;
+else cell += c;</code></pre>
+        </section>
+        <section id="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Check a file here</h2>
+          <form class="demo" id="csv-form">
+            <label for="csv-text">CSV text, edit it or paste your own</label>
+            <textarea id="csv-text" spellcheck="false">student,city,maths,physics
+Student A,"Lahore, Punjab",78,81
+Student B,Kasur,64,NA
+Student C,Lahore,eighty,72
+Student D,Multan,91,88
+Student B,Kasur,64,NA
+Student E,Sialkot,55
+Student F,Lahore,70,69
+</textarea>
+            <div class="actions"><button type="submit">Check data</button><button type="button" class="ghost" id="csv-reset">Restore sample</button></div>
+            <p id="csv-summary" role="status" style="margin:20px 0 8px"></p>
+            <div class="scroll"><table id="csv-table" hidden><thead><tr><th scope="col">Row</th><th scope="col">Problem</th><th scope="col">Detail</th></tr></thead><tbody></tbody></table></div>
+            <p class="small">Your text stays in this browser. Nothing is uploaded.</p>
+            <noscript><p>The checker needs JavaScript. The C++ version can be downloaded below.</p></noscript>
+          </form>
+        </section>
+        <section id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence</h2>
+          <p>Output of the C++ program on the sample file:</p>
+<pre tabindex="0"><code>$ ./csvcheck messy.csv
+7 data rows, 4 columns, 5 problem(s)
+row 3  missing: physics
+row 4  not a number: maths = "eighty"
+row 6  duplicate: same as row 3
+row 6  missing: physics
+row 7  column count: expected 4 values, found 3</code></pre>
+          <figure><img src="csv-check.svg" width="800" height="500" alt="The sample table with the five problem cells highlighted."><figcaption>The same five problems marked on the table.</figcaption></figure>
+        </section>
+        <section id="challenges" aria-labelledby="challenges-title">
+          <h2 id="challenges-title">Challenges and solutions</h2>
+          <p><strong>Commas inside values.</strong> "Lahore, Punjab" is one value, so splitting on commas would break it. Reading character by character solves this, and also handles new lines inside quotes.</p>
+          <p><strong>Deciding what a number column is.</strong> If one wrong word made a column "text", the tool would miss exactly the mistake it should find. The 70% rule lets a few bad cells stand out.</p>
+        </section>
+        <section id="evaluation" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">Testing</h2>
+          <p>All 12 automated tests pass, and the code compiles without warnings under <code>-Wall -Wextra</code>. The tests cover each problem type, quoting rules, Windows line endings and an empty file.</p>
+          <p>The tool also read a comma-separated copy of the 395-row student file from the grade risk project and reported no problems.</p>
+        </section>
+        <section id="results" aria-labelledby="results-title">
+          <h2 id="results-title">Results and known limitations</h2>
+          <p>The tool finds all five planted problems in the sample file.</p>
+          <p><strong>Limits.</strong></p>
+          <ul>
+            <li>Only commas are accepted as separators, so semicolon files must be converted first.</li>
+            <li>If a value contains a new line, or the file has blank lines, the row number counts records rather than lines in a text editor.</li>
+            <li>It cannot notice values that are valid but wrong. It passed the student file, even though that file contains <a href="case-grade-risk.html#challenges">38 suspicious zeros</a>.</li>
+          </ul>
+        </section>
+        <section id="lessons" aria-labelledby="lessons-title">
+          <h2 id="lessons-title">Lessons and next steps</h2>
+          <p>A file can pass every format check and still mislead, so a tool like this supports human judgement and does not replace it. The next steps are detecting the separator and warning about unusual numbers.</p>
+        </section>
+        <section id="source" aria-labelledby="source-title">
+          <h2 id="source-title">Source files</h2>
+          <ul>
+            <li><a href="csvcheck.cpp" download>csvcheck.cpp</a>, the program</li>
+            <li><a href="tests.cpp" download>tests.cpp</a>, the tests</li>
+            <li><a href="messy.csv" download>messy.csv</a>, the invented sample file</li>
+          </ul>
+        </section>
+        <nav class="case-nav" aria-label="Other case studies">
+          <a class="button ghost" href="case-grade-risk.html">Grade risk</a>
+          <a class="button ghost" href="case-drowsiness.html">Drowsiness detection</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap two">
+      <div>
+        <p>© 2026 Zainab Ijaz. Built with HTML, CSS and JavaScript.</p>
+        <p class="small"><a href="index.html#credits">Credits</a></p>
+      </div>
+      <ul aria-label="Footer links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="Zainab-Ijaz-Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://www.linkedin.com/in/zainab-ijaz-a70840414" target="_blank" rel="noopener noreferrer">LinkedIn (opens in a new tab)</a></li>
+        <li><a href="https://github.com/zainabijazhussain-22" target="_blank" rel="noopener noreferrer">GitHub (opens in a new tab)</a></li>
+        <li><a href="mailto:itx.zainabqureshii@gmail.com">itx.zainabqureshii@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+  <button class="to-top" type="button" hidden>Back to top</button>
+
+  <script src="main.js"></script>
+  <script src="demos.js"></script>
+</body>
+</html>

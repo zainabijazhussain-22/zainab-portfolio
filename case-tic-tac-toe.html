@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-tac-toe AI | Zainab Ijaz</title>
+  <meta name="description" content="Case study: a Python tic-tac-toe game with an unbeatable AI, comparing Minimax with Alpha-Beta pruning.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Zainab Ijaz, home">
+        <img src="monogram.svg" alt="" width="36" height="36">
+        <span>Zainab Ijaz</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#career">Career</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="index.html#projects" aria-current="true">Projects</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#journal">Journal</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="case-head">
+      <div class="wrap">
+        <p><a href="index.html#projects">All projects</a></p>
+        <h1>Tic-tac-toe AI</h1>
+        <p class="lead">An opponent that cannot be beaten, and a fair test of how much work pruning saves.</p>
+        <dl class="facts">
+          <div><dt>Category</dt><dd>Artificial intelligence</dd></div>
+          <div><dt>Status</dt><dd>Complete, university AI assignment</dd></div>
+          <div><dt>Tools</dt><dd>Python, Tkinter</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap case">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#users">Users</a></li>
+          <li><a href="#scope">Objectives and scope</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#demo">Try it</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#evaluation">Testing</a></li>
+          <li><a href="#results">Results and limits</a></li>
+          <li><a href="#lessons">Lessons</a></li>
+          <li><a href="#source">Source files</a></li>
+        </ol>
+      </nav>
+      <div>
+        <section id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>A desktop game where a person plays X against an AI. The AI looks ahead to every possible ending before it moves. A button compares two search algorithms on the current board.</p>
+        </section>
+        <section id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem statement</h2>
+          <p>Minimax always finds the best move, but it checks every possible game. The question is how much of that work can be skipped without changing the answer.</p>
+        </section>
+        <section id="users" aria-labelledby="users-title">
+          <h2 id="users-title">Intended users</h2>
+          <p>Students learning about game search, and anyone who wants to see an algorithm explain its own cost.</p>
+        </section>
+        <section id="scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Objectives and scope</h2>
+          <ul>
+            <li>Build an AI that never loses.</li>
+            <li>Implement both Minimax and Alpha-Beta pruning behind one interface.</li>
+            <li>Measure positions searched and time for each.</li>
+          </ul>
+          <p>Larger boards and difficulty levels are outside the scope.</p>
+        </section>
+        <section id="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">Technologies and methods</h2>
+          <p>Python and its standard library only: Tkinter for the window, dataclasses for results and JSON for saved scores. The design uses the strategy pattern, so an algorithm can be swapped without touching the game.</p>
+        </section>
+        <section id="approach" aria-labelledby="approach-title">
+          <h2 id="approach-title">Implementation approach</h2>
+          <ol>
+            <li><code>Board</code> holds the nine cells and finds a winner.</li>
+            <li><code>MinimaxStrategy</code> and <code>AlphaBetaStrategy</code> share the method <code>choose_move</code>.</li>
+            <li><code>GameEngine</code> runs the turns and the comparison.</li>
+            <li><code>TicTacToeGUI</code> only draws and passes clicks on.</li>
+          </ol>
+          <p>A win for the AI scores 10, a loss scores -10 and a draw scores 0. Pruning stops a branch when it can no longer matter:</p>
+<pre tabindex="0"><code>best = min(best, score)
+beta = min(beta, best)
+if beta &lt;= alpha:
+    break  # alpha cutoff: MAX already has a better option upstream</code></pre>
+        </section>
+        <section id="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">Play against it</h2>
+          <div class="demo game">
+            <div class="board" id="board" role="group" aria-label="Tic-tac-toe board">
+              <button type="button" aria-label="Square 1, empty"></button>
+              <button type="button" aria-label="Square 2, empty"></button>
+              <button type="button" aria-label="Square 3, empty"></button>
+              <button type="button" aria-label="Square 4, empty"></button>
+              <button type="button" aria-label="Square 5, empty"></button>
+              <button type="button" aria-label="Square 6, empty"></button>
+              <button type="button" aria-label="Square 7, empty"></button>
+              <button type="button" aria-label="Square 8, empty"></button>
+              <button type="button" aria-label="Square 9, empty"></button>
+            </div>
+            <div>
+              <p class="big" id="game-status" role="status" style="font-size:1.6rem">Your move. You are X.</p>
+              <p id="game-report">Play a move to see how many positions each algorithm searches.</p>
+              <button type="button" id="game-reset">New game</button>
+              <p class="small" style="margin-top:16px">This is a browser version of the same search. The original is a Python desktop program.</p>
+              <noscript><p>The game needs JavaScript.</p></noscript>
+            </div>
+          </div>
+        </section>
+        <section id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence</h2>
+          <figure style="max-width:334px"><img src="tictactoe-screenshot.png" width="334" height="397" alt="The Python game during play. A panel shows Minimax with 6,811 nodes, Alpha-Beta with 1,297 nodes, and 81.0% fewer nodes."><figcaption>The Python program running, after "Compare Algorithms".</figcaption></figure>
+          <table class="stack">
+            <thead><tr><th scope="col">Board</th><th scope="col">Minimax</th><th scope="col">Alpha-Beta</th><th scope="col">Saved</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Empty board</th><td data-label="Minimax">549,945</td><td data-label="Alpha-Beta">30,709</td><td data-label="Saved">94.4%</td></tr>
+              <tr><th scope="row">After one human move, average of nine</th><td data-label="Minimax">61,104</td><td data-label="Alpha-Beta">6,842</td><td data-label="Saved">88.8%</td></tr>
+              <tr><th scope="row">The board in the screenshot</th><td data-label="Minimax">6,811</td><td data-label="Alpha-Beta">1,297</td><td data-label="Saved">81.0%</td></tr>
+            </tbody>
+          </table>
+          <p class="small">Positions searched for one AI move.</p>
+        </section>
+        <section id="challenges" aria-labelledby="challenges-title">
+          <h2 id="challenges-title">Challenges and solutions</h2>
+          <p><strong>Comparing fairly.</strong> Time changes from run to run and between computers. The program also counts positions searched, which gives the same number every time.</p>
+          <p><strong>Keeping the window separate from the logic.</strong> The game rules never use Tkinter, which made it possible to test the AI without opening a window.</p>
+        </section>
+        <section id="evaluation" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">Testing</h2>
+          <p>A script played every possible human choice against the AI.</p>
+          <ul>
+            <li>681 finished games: the AI won 498, drew 183 and lost none.</li>
+            <li>Minimax and Alpha-Beta chose the same move in all 447 positions the AI had to answer.</li>
+          </ul>
+        </section>
+        <section id="results" aria-labelledby="results-title">
+          <h2 id="results-title">Results and known limitations</h2>
+          <p>The AI cannot be beaten, and pruning removes most of the work without changing a single move.</p>
+          <p><strong>Limits.</strong></p>
+          <ul>
+            <li>Testing found a bug: after the AI wins, the board unlocks. Clicking an empty square then adds a second AI win to the score.</li>
+            <li>The search is complete, so it would be far too slow on a much larger board.</li>
+            <li>The AI treats a quick win and a slow win as equal, because the score ignores the number of moves.</li>
+          </ul>
+        </section>
+        <section id="lessons" aria-labelledby="lessons-title">
+          <h2 id="lessons-title">Lessons and next steps</h2>
+          <p>Putting both algorithms behind the same interface made the comparison simple and honest. The next steps are to fix the unlock bug and to prefer faster wins.</p>
+        </section>
+        <section id="source" aria-labelledby="source-title">
+          <h2 id="source-title">Source files</h2>
+          <ul>
+            <li><a href="https://github.com/zainabijazhussain-22/tic-tac-toe-ai" target="_blank" rel="noopener noreferrer">tic-tac-toe-ai repository on GitHub</a> (opens in a new tab)</li>
+            <li><a href="tictactoe_ai_pro.py" download>tictactoe_ai_pro.py</a>, the full program</li>
+            <li><a href="test_ai.py" download>test_ai.py</a>, the test that plays every game</li>
+          </ul>
+          <p class="small">Run it with <code>python tictactoe_ai_pro.py</code>. No extra packages are needed.</p>
+        </section>
+        <nav class="case-nav" aria-label="Other case studies">
+          <a class="button ghost" href="case-drowsiness.html">Drowsiness detection</a>
+          <a class="button ghost" href="case-electricity.html">Electricity mix</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap two">
+      <div>
+        <p>© 2026 Zainab Ijaz. Built with HTML, CSS and JavaScript.</p>
+        <p class="small"><a href="index.html#credits">Credits</a></p>
+      </div>
+      <ul aria-label="Footer links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="Zainab-Ijaz-Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://www.linkedin.com/in/zainab-ijaz-a70840414" target="_blank" rel="noopener noreferrer">LinkedIn (opens in a new tab)</a></li>
+        <li><a href="https://github.com/zainabijazhussain-22" target="_blank" rel="noopener noreferrer">GitHub (opens in a new tab)</a></li>
+        <li><a href="mailto:itx.zainabqureshii@gmail.com">itx.zainabqureshii@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+  <button class="to-top" type="button" hidden>Back to top</button>
+
+  <script src="main.js"></script>
+  <script src="demos.js"></script>
+</body>
+</html>
